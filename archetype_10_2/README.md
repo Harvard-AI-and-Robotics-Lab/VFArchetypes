@@ -4,8 +4,9 @@ Decomposes 10-2 visual fields (total deviation, 68 locations) into the 17 archet
 visual field patterns from:
 
 > Wang M, Shen LQ, Pasquale LR, Boland MV, Wellik SR, De Moraes CG, Myers JS, Nguyen TD, Ritch R,
-> Ramulu P, Wang H. Artificial intelligence classification of central visual field patterns in
-> glaucoma. *Ophthalmology*. 2020;127(6):731-738.
+> Ramulu P, Wang H, Tichelaar J, Li D, Bex PJ, Elze T. Artificial intelligence classification of
+> central visual field patterns in glaucoma. *Ophthalmology*. 2020;127(6):731-738.
+> doi:10.1016/j.ophtha.2019.12.004
 
 ## Files
 

@@ -26,8 +26,9 @@ binocular subfolder for details.
 ## 10-2 archetypes
 
 > Wang M, Shen LQ, Pasquale LR, Boland MV, Wellik SR, De Moraes CG, Myers JS, Nguyen TD, Ritch R,
-> Ramulu P, Wang H. Artificial intelligence classification of central visual field patterns in
-> glaucoma. *Ophthalmology*. 2020;127(6):731-738.
+> Ramulu P, Wang H, Tichelaar J, Li D, Bex PJ, Elze T. Artificial intelligence classification of
+> central visual field patterns in glaucoma. *Ophthalmology*. 2020;127(6):731-738.
+> doi:10.1016/j.ophtha.2019.12.004
 
 | File in `archetype_10_2/` | Contents |
 |---|---|
@@ -136,3 +137,60 @@ products likewise sum to approximately 1.
 
 The code is released under the [MIT License](LICENSE).
 
+
+## Citation
+
+If you use this repository, please cite the paper for each set of archetypes you use:
+
+```bibtex
+@article{wang2020artificial,
+  title   = {Artificial Intelligence Classification of Central Visual Field Patterns in Glaucoma},
+  author  = {Wang, Mengyu and Shen, Lucy Q. and Pasquale, Louis R. and Boland, Michael V. and
+             Wellik, Sarah R. and De Moraes, Carlos Gustavo and Myers, Jonathan S. and
+             Nguyen, Thao D. and Ritch, Robert and Ramulu, Pradeep and Wang, Hui and
+             Tichelaar, Jorryt and Li, Dian and Bex, Peter J. and Elze, Tobias},
+  journal = {Ophthalmology},
+  volume  = {127},
+  number  = {6},
+  pages   = {731--738},
+  year    = {2020},
+  doi     = {10.1016/j.ophtha.2019.12.004}
+}
+
+@article{elze2015patterns,
+  title   = {Patterns of Functional Vision Loss in Glaucoma Determined with Archetypal Analysis},
+  author  = {Elze, Tobias and Pasquale, Louis R. and Shen, Lucy Q. and Chen, Teresa C. and
+             Wiggs, Janey L. and Bex, Peter J.},
+  journal = {Journal of the Royal Society Interface},
+  volume  = {12},
+  number  = {103},
+  pages   = {20141118},
+  year    = {2015},
+  doi     = {10.1098/rsif.2014.1118}
+}
+
+@article{song2026atlas,
+  title   = {Atlas of Quality of Life in Binocular Visual Field Loss: A Comprehensive Study},
+  author  = {Song, Luo and Zha, Lucy and Lokhande, Anagha and Baek, Julia Seungjoo and
+             Wang, Jinghan and Wang, Mengyu},
+  journal = {medRxiv},
+  year    = {2026},
+  note    = {Preprint},
+  doi     = {10.64898/2026.06.02.26354170}
+}
+
+@article{song2025dual,
+  title   = {Dual-Level Pattern Tree for Visual Field Improves Glaucoma Progression and
+             Polygenic Risk Prediction},
+  author  = {Song, Luo and Shen, Lucy Q. and Pasquale, Louis R. and Boland, Michael V. and
+             Wellik, Sarah R. and De Moraes, Carlos Gustavo and Segre, Ayellet and
+             Wiggs, Janey L. and Turman, Constance and Myers, Jonathan S. and Elze, Tobias and
+             Zebardast, Nazlee and Friedman, David S. and Kang, Jae H. and Wang, Mengyu},
+  journal = {Translational Vision Science \& Technology},
+  volume  = {14},
+  number  = {12},
+  pages   = {11},
+  year    = {2025},
+  doi     = {10.1167/tvst.14.12.11}
+}
+```
