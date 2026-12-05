@@ -1,22 +1,25 @@
 # VFArchetypes
 
 Archetype decomposition of visual fields (VFs) in glaucoma. Each VF, given as total deviation (TD)
-values, is described as a weighted mix of archetypes: typical patterns of visual field loss. Two
+values, is described as a weighted mix of archetypes: typical patterns of visual field loss. Four
 sets of archetypes are included, one per folder:
 
 | Folder | Test pattern | Archetypes |
 |---|---|---|
 | [`archetype_10_2/`](archetype_10_2/) | 10-2 (68 locations) | 17 archetypes of central VF loss (Wang et al., 2020) |
 | [`archetype_24_2/`](archetype_24_2/) | 24-2 (52 locations) | 17 archetypes of glaucomatous VF loss (Elze et al., 2015) |
+| [`archetype_binocular/`](archetype_binocular/) | Integrated binocular 24-2 (56 locations) | 17 binocular archetypes (Song et al., 2026) |
+| [`archetype_dual_level/`](archetype_dual_level/) | 24-2 (52 locations) | 17 trunk and 169 branch archetypes (Song et al., 2025) |
 
-Both use R and the `archetypes` package (tested with R 4.1.2 and `archetypes` 2.2.0.2):
+All use R and the `archetypes` package (the 10-2 and 24-2 scripts were tested with R 4.1.2; the binocular and dual-level scripts were tested with R 4.5.1 and `archetypes` 2.2-0.2):
 
 ```r
 install.packages("archetypes")
 ```
 
-All VFs must be in **right-eye orientation**: left-eye fields are mirrored left to right first, as
-in the training data. The VFs saved in this repository are already in right-eye format.
+All monocular VFs must be in **right-eye orientation**: left-eye fields are mirrored left to right first, as
+in the training data. Integrated binocular VFs use their native physical binocular grid; see the
+binocular subfolder for details.
 
 ---
 
@@ -80,6 +83,39 @@ See [`archetype_24_2/README.md`](archetype_24_2/README.md) for the archetype nam
 
 ---
 
+## Binocular archetypes
+
+> Song L, Zha L, Lokhande A, Baek JS, Wang J, Wang M. Atlas of Quality of Life in Binocular Visual Field Loss: A Comprehensive Study. *medRxiv*. 2026. [doi:10.64898/2026.06.02.26354170](https://doi.org/10.64898/2026.06.02.26354170) (preprint).
+
+Input: 56 integrated binocular TD values. The inference script also provides a function to construct
+IVFs from paired 52-location monocular 24-2 fields.
+
+```r
+source("archetype_binocular/archetype_decomposition_binocular.r")
+weights = decompose_binocular(vf_td) # VFs x 56 TD values -> VFs x 17 weights
+```
+
+See [the binocular README](archetype_binocular/README.md) for input conventions, model loading and examples.
+
+---
+
+## Dual-level archetypes
+
+> Song L, Shen LQ, Pasquale LR, et al. Dual-Level Pattern Tree for Visual Field Improves Glaucoma Progression and Polygenic Risk Prediction. *Transl Vis Sci Technol.* 2025;14(12):11. [doi:10.1167/tvst.14.12.11](https://doi.org/10.1167/tvst.14.12.11).
+
+Input: 52 monocular 24-2 TD locations in right-eye orientation. The inference script returns the
+17 trunk weights, 169 within-trunk branch weights, and the 169 trunk–branch products in paper order.
+
+```r
+source("archetype_dual_level/archetype_decomposition_dual_level.r")
+result = decompose_dual_level(vf_td) # VFs x 52 TD values
+```
+
+See [the dual-level README](archetype_dual_level/README.md). Both new subfolders contain compact fitted
+models and synthetic example data; no individual training records are included.
+
+---
+
 ## Running the scripts
 
 Each script uses only the files in its own folder and can be run from any working directory:
@@ -87,11 +123,16 @@ Each script uses only the files in its own folder and can be run from any workin
 ```bash
 Rscript archetype_10_2/archetype_decomposition_10_2.r
 Rscript archetype_24_2/archetype_decomposition_24_2.r
+Rscript archetype_binocular/archetype_decomposition_binocular.r
+Rscript archetype_dual_level/archetype_decomposition_dual_level.r
 ```
 
-The PDFs are written to the script's folder. Each VF's archetype weights sum to 1 (up to about
-0.002, from the fitting method).
+The PDFs are written to the script's folder. Each single-level decomposition, including the
+trunk and each within-trunk branch decomposition, has weights that sum to approximately 1.
+Small departures from 1 reflect the original fitting method. The dual-level trunk–branch
+products likewise sum to approximately 1.
 
 ## License
 
 The code is released under the [MIT License](LICENSE).
+
